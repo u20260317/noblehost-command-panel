@@ -1,0 +1,31 @@
+{
+  "title": "演示命令单：给新机器加 Muse 公钥（演示用，勿在重要机器乱跑）",
+  "expires_at": "2026-12-05T23:59:00+08:00",
+  "commands": [
+    {
+      "label": "命令 1：建 .ssh 目录并设权限",
+      "cmd": "mkdir -p ~/.ssh && chmod 700 ~/.ssh",
+      "note": "没有输出就是成功"
+    },
+    {
+      "label": "命令 2：追加 Muse 公钥（只追加，不覆盖原有钥匙）",
+      "cmd": "echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG8q2siI/vFO/G+vSrxFQVgEJvVrly8b2H9WXzn7VrTs hatch' >> ~/.ssh/authorized_keys",
+      "note": "这是最长的一条，整行复制，不要手打"
+    },
+    {
+      "label": "命令 3：收紧 authorized_keys 权限",
+      "cmd": "chmod 600 ~/.ssh/authorized_keys",
+      "note": "权限不对 SSH 会拒绝登录，这步别省"
+    },
+    {
+      "label": "命令 4：确认当前用户名",
+      "cmd": "whoami",
+      "note": "把输出发给 Muse 核对"
+    },
+    {
+      "label": "命令 5：确认公钥已写入",
+      "cmd": "cat ~/.ssh/authorized_keys",
+      "note": "应能看到以 ssh-ed25519 开头、hatch 结尾的那一行"
+    }
+  ]
+}
